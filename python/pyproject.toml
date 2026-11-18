@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "DMPro"
+version = "0.1.0"
+description = "Cross-platform methylation imputation with convolutional autoencoders and NMF"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.0", "numpy>=1.24", "pandas>=1.5"]
+readme = "README.md"
+
+[project.scripts]
+dmpro = "dmpro.cli:main"
+
+[project.optional-dependencies]
+plot = ["matplotlib"]
+parquet = ["pyarrow"]
+dev = ["pytest>=7", "torchnmf==0.3.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dmpro = ["resources/*.csv", "resources/annotations/*.txt.gz", "resources/annotations/*.csv.gz", "resources/annotations/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["slow: real-data regression tests requiring research artifacts"]

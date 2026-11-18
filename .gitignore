@@ -1,0 +1,17 @@
+__pycache__/
+.pytest_cache/
+.superpowers/
+*.egg-info/
+build/
+dist/
+data/
+models/
+!docs/models/
+cache/
+*.docx
+*.pt
+*.npz
+*.rds
+*.RData
+*.parquet
+.ipynb_checkpoints/

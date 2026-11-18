@@ -1,0 +1,68 @@
+---
+title: "DMPro: cross-platform methylation imputation from R"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{DMPro: cross-platform methylation imputation from R}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = nzchar(Sys.getenv("DMPRO_PYTHON")))
+```
+
+This vignette fits a tiny model on synthetic data, then saves, reloads, evaluates
+and plots it. Code runs only when `DMPRO_PYTHON` is set.
+
+```{r}
+library(DMPro)
+samples <- paste0("sample", 1:12)
+source_ids <- sprintf("cg%08d", 1:8)
+target_ids <- sprintf("cg%08d", 5:20)
+source <- matrix(.1 + ((1:96 * 13) %% 79) / 100, 8,
+                 dimnames = list(source_ids, samples))
+target <- matrix(.1 + ((1:192 * 17) %% 79) / 100, 16,
+                 dimnames = list(target_ids, samples))
+annotation <- list(
+    source = data.frame(ID = source_ids, chr = 22L, pos = 100:107),
+    target = data.frame(ID = target_ids, chr = 22L, pos = 200:215))
+model <- fit_imputer(source, target, "HM450", "EPIC", annotation = annotation,
+                     val_samples = "sample12", epochs = 1, bin_size = 8,
+                     step_size = 8, encodings_size = 4, rank = 2,
+                     device = "cpu")
+result <- impute_methylation(source, model, output = "all_target")
+SummarizedExperiment::rowData(result)
+S4Vectors::metadata(result)$report$n_encoding_samples
+```
+
+Probe names and each platform's native coordinates stay aligned. For real training,
+exclude test samples from the paired inputs. This tiny example demonstrates the
+interface and does not estimate generalization accuracy.
+
+```{r}
+path <- tempfile("dmpro-model-")
+save_imputer(model, path, dtype = "float32")
+loaded <- load_imputer(path, device = "cpu")
+selected <- impute_methylation(source, loaded, samples = c("sample9", "sample2"),
+                               output = "all_target", as = "matrix")
+colnames(selected)
+attr(selected, "report")$n_encoding_samples
+metrics <- evaluate_imputation(result, target)
+plot_rmse_by_chr(metrics)
+plot_probe_corr(result, target)
+plot_pred_vs_truth(result, target)
+plot_beta_density(result, target)
+close_imputer(loaded)
+close_imputer(model)
+```
+
+The whole supplied cohort is encoded before selecting output samples. Keep the
+same cohort, sample order and batching for reproducibility. The default seed uses
+the saved post-fit RNG state. `float16` is the default model storage format;
+`float32` above demonstrates an exact round trip.
+
+For pretrained use, set `DMPRO_MODEL_DIR` to your verified local models, then call
+`load_imputer("evo-hm450-epic")`. `list_models()` lists the three model families.
+Remote downloads need a configured model mirror. `run_app()` launches the optional
+Shiny upload, prediction, preview and CSV download workflow. Whole-genome inference
+should run with appropriate compute resources, such as a Slurm allocation.

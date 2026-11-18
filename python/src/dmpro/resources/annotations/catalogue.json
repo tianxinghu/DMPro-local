@@ -1,0 +1,41 @@
+{
+  "hm450": {
+    "source": "GPL13534(450K)-11288.txt",
+    "source_sha256": "022ab915f2cfd54a9c8a4ad217e80b413175dd7d72877463ca9622bfdbc3946a",
+    "rows": 473864,
+    "columns": [
+      "ID",
+      "chr",
+      "pos"
+    ],
+    "sha256": "e34b7af99e57dc62763fd2f4568c401f593f7ff11f36e5638552a61e5e26384f",
+    "coordinates": "native GPL CHR/MAPINFO; source preprocessing rules retained",
+    "file": "hm450.csv.gz"
+  },
+  "epic": {
+    "source": "GPL21145(EPIC)-48548.txt",
+    "source_sha256": "13c32020a1226238a0d11c3e0dd44a96f41e94ea3922aa933438f3c3a0a92660",
+    "rows": 848166,
+    "columns": [
+      "ID",
+      "chr",
+      "pos"
+    ],
+    "sha256": "fc65e89ffb5f9b5fd88e3b14a75e2c58532344818b078c148d62908972abd79d",
+    "coordinates": "native GPL CHR/MAPINFO; source preprocessing rules retained",
+    "file": "epic.csv.gz"
+  },
+  "epic_v2": {
+    "source": "GPL33022(EPICv2)-233683.txt",
+    "source_sha256": "1411f368f71bf6b0f441c99ff96d298eec758379f6f3c55318f64bc11d1361d3",
+    "rows": 899326,
+    "columns": [
+      "ID",
+      "chr",
+      "pos"
+    ],
+    "sha256": "4fdf4b3094e63092926863bb664b670306f25e4b223dba4f625b40f90d61c6bb",
+    "coordinates": "native GPL CHR/MAPINFO; source preprocessing rules retained",
+    "file": "epic_v2.csv.gz"
+  }
+}
