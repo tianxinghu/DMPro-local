@@ -61,8 +61,8 @@ same cohort, sample order and batching for reproducibility. The default seed use
 the saved post-fit RNG state. `float16` is the default model storage format;
 `float32` above demonstrates an exact round trip.
 
-For pretrained use, set `DMPRO_MODEL_DIR` to your verified local models, then call
-`load_imputer("evo-hm450-epic")`. `list_models()` lists the three model families.
-Remote downloads need a configured model mirror. `run_app()` launches the optional
+Pretrained models load by name, for example `load_imputer("evo-hm450-epic")`, and
+download on first use. `list_models()` lists the three model families. `run_app()`
+launches the optional
 Shiny upload, prediction, preview and CSV download workflow. Whole-genome inference
 should run with appropriate compute resources, such as a Slurm allocation.

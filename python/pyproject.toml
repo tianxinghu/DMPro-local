@@ -9,6 +9,7 @@ description = "Cross-platform methylation imputation with convolutional autoenco
 requires-python = ">=3.10"
 dependencies = ["torch>=2.0", "numpy>=1.24", "pandas>=1.5"]
 readme = "README.md"
+authors = [{name = "Tianxing Hu", email = "tianxing.hu@emory.edu"}]
 
 [project.scripts]
 dmpro = "dmpro.cli:main"

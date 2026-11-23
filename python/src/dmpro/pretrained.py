@@ -16,6 +16,8 @@ import pandas as pd
 from .io import ModelStore, _sha256
 
 
+DEFAULT_MODEL_URL = 'https://huggingface.co/tianxinghu/DMPro-models/resolve/main'
+
 _MODELS = (
     ('evo-hm450-epic', 'HM450', 'EPIC'),
     ('gtp-hm450-epic', 'HM450', 'EPIC'),
@@ -146,10 +148,7 @@ def _model_store(name, cache_dir=None):
             raise FileNotFoundError(f'DMPRO_MODEL_DIR has no model {name}: {root}')
         _manifest((path / 'manifest.json').read_bytes(), name)
         return ModelStore(path)
-    remote = os.environ.get('DMPRO_MODEL_URL')
-    if not remote:
-        raise ValueError('Set DMPRO_MODEL_DIR to a verified local model root or '
-                         'DMPRO_MODEL_URL to a published model base URL')
+    remote = os.environ.get('DMPRO_MODEL_URL') or DEFAULT_MODEL_URL
     return _remote_store(name, remote, cache_dir)
 
 

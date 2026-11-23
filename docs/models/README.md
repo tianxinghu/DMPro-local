@@ -6,9 +6,9 @@ chromosomes 1–22.
 
 | Model | Conversion | Training cohort | Tissue | Paired samples |
 | --- | --- | --- | --- | ---: |
-| [evo-hm450-epic](evo-hm450-epic.md) | HM450 → EPIC | EVO | TISSUE_TO_BE_ADDED | 171 |
+| [evo-hm450-epic](evo-hm450-epic.md) | HM450 → EPIC | EVO | Purified primary monocytes | 171 |
 | [gtp-hm450-epic](gtp-hm450-epic.md) | HM450 → EPIC | Grady Trauma Project (GTP) | Whole blood | 123 |
-| [vhas-epicv1-epicv2](vhas-epicv1-epicv2.md) | EPIC v1 → EPIC v2 | VHAS | Venous and capillary blood | 44 |
+| [vhas-epicv1-epicv2](vhas-epicv1-epicv2.md) | EPIC v1 → EPIC v2 | Vietnam Health and Aging Study (VHAS) | Venous and capillary blood | 44 |
 
 ## Choosing a model
 
@@ -17,18 +17,16 @@ choose the cohort whose tissue and preprocessing are closest to yours.
 
 ## Download and load
 
-Download the model folders from MODEL_DOWNLOAD_LINK into a `models/` folder, then
-pass a folder path wherever a model is expected:
+Models are hosted on [Hugging Face](https://huggingface.co/tianxinghu/DMPro-models). Load one by name; DMPro downloads only
+the files for the chromosomes you request and caches them:
 
 ```python
-model = Imputer.load("models/gtp-hm450-epic", device="cpu")
+model = Imputer.from_pretrained("gtp-hm450-epic", device="cpu")
 ```
 
-Each folder contains `manifest.json`, which lists a SHA-256 hash for every file.
-Files are checked as they load, and weights load only for the chromosomes you
-request. To load models by name instead, for example
-`Imputer.from_pretrained("gtp-hm450-epic")`, set `DMPRO_MODEL_DIR` to the
-`models/` folder.
+Each model folder contains `manifest.json`, which lists a SHA-256 hash for every
+file; files are checked as they load. To work offline, download the folders and
+pass a folder path instead, for example `Imputer.load("models/gtp-hm450-epic")`.
 
 ## Output probes
 

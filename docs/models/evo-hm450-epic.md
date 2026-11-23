@@ -1,18 +1,17 @@
 # evo-hm450-epic
 
 Imputes EPIC probes from HM450 data, chromosomes 1–22. Trained on paired HM450
-and EPIC samples from the EVO cohort. COHORT_DESCRIPTION_TO_BE_ADDED
+and EPIC purified primary monocyte samples from the EVO cohort.
 
 ## Intended use
 
-HM450 data from tissue and preprocessing similar to the training data below.
+HM450 data from purified monocytes.
 Accuracy is lower for other cohorts; see the GTP result under Performance.
 
 ## Training data
 
-- **Cohort:** EVO, 171 samples measured on both arrays. CITATION_TO_BE_ADDED
-- **Preprocessing:** autosomal probes without missing values; normalization
-  NORMALIZATION_TO_BE_ADDED.
+- **Cohort:** EVO, 171 samples measured on both arrays (McEwen et al. 2018).
+- **Data:** beta values of autosomal probes without missing values.
 - **Split:** 136 training, 17 validation and 18 test samples.
 
 ## Performance
@@ -48,3 +47,7 @@ See [how performance is measured](README.md#how-performance-is-measured).
 
 Source 444,463 probes, target 738,736, target-specific 373,090. Per-chromosome
 counts are in [coverage.csv](coverage.csv).
+
+## References
+
+- McEwen LM, et al. Systematic evaluation of DNA methylation age estimation with common preprocessing methods and the Infinium MethylationEPIC BeadChip array. Clinical Epigenetics. 2018;10(1):123.

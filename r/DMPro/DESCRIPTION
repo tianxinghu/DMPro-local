@@ -2,7 +2,7 @@ Package: DMPro
 Type: Package
 Title: Cross-Platform DNA Methylation Imputation
 Version: 0.1.0
-Authors@R: person("DMPro", "Contributors", email = "dmpro@example.org", role = c("aut", "cre"))
+Authors@R: person("Tianxing", "Hu", email = "tianxing.hu@emory.edu", role = c("aut", "cre"))
 Description: Calls the DMPro Python implementation for methylation imputation,
     paired-platform model fitting, evaluation, and pretrained model access.
     Preserves probe identities, sample labels, and native model coordinates.

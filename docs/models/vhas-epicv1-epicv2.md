@@ -1,21 +1,19 @@
 # vhas-epicv1-epicv2
 
 Imputes EPIC v2 probes from EPIC v1 data, chromosomes 1–22. Trained on paired
-EPIC v1 and EPIC v2 venous and capillary blood samples from the VHAS cohort.
-COHORT_DESCRIPTION_TO_BE_ADDED
+EPIC v1 and EPIC v2 venous and capillary blood samples from the Vietnam Health
+and Aging Study (VHAS).
 
 ## Intended use
 
-EPIC v1 blood data, ideally preprocessed like the training data below. Accuracy
-is lower for other cohorts, tissues or preprocessing.
+EPIC v1 blood data. Accuracy is lower for other cohorts or tissues.
 
 ## Training data
 
 - **Cohort:** VHAS, 44 samples measured on both arrays after excluding four
-  technical replicates. CITATION_TO_BE_ADDED
-- **Preprocessing:** functional normalization and ComBat batch correction, as
-  indicated by the input file names; details PREPROCESSING_TO_BE_CONFIRMED.
-  EPIC v2 probe IDs drop the suffix after the first underscore to match EPIC v1.
+  technical replicates (Korinek et al. 2019; Zhuang et al. 2025).
+- **Data:** beta values. EPIC v2 probe IDs drop the suffix after the first
+  underscore to match EPIC v1.
 - **Split:** 35 training, 4 validation and 5 test samples.
 
 ## Performance
@@ -37,3 +35,8 @@ is lower for other cohorts, tissues or preprocessing.
 
 Source 846,232 probes, target 899,272, target-specific 194,149. Per-chromosome
 counts are in [coverage.csv](coverage.csv).
+
+## References
+
+- Korinek K, et al. Design and measurement in a study of war exposure, health, and aging: protocol for the Vietnam Health and Aging Study. BMC Public Health. 2019;19:1351.
+- Zhuang BC, et al. Accounting for differences between Infinium MethylationEPIC v2 and v1 in DNA methylation-based tools. Life Science Alliance. 2025;8:e202403155.

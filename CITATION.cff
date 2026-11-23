@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use DMPro, please cite it as below."
+title: "DMPro: cross-platform DNA methylation imputation"
+version: 0.1.0
+authors:
+  - family-names: Hu
+    given-names: Tianxing
+    email: tianxing.hu@emory.edu

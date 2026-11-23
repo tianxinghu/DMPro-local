@@ -5,16 +5,15 @@ and EPIC whole-blood samples from the Grady Trauma Project (GTP).
 
 ## Intended use
 
-HM450 whole-blood data, ideally preprocessed like the training data below.
-Accuracy is lower for other cohorts, tissues or preprocessing.
+HM450 whole-blood data. Accuracy is lower for other cohorts or tissues.
 
 ## Training data
 
 - **Cohort:** Grady Trauma Project. EPIC data are in GEO
   [GSE132203](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132203); the
-  model uses 123 samples measured on both arrays. CITATION_TO_BE_ADDED
-- **Preprocessing:** both arrays processed with minfi `preprocessIllumina()`;
-  autosomal probes without missing values.
+  model uses 123 samples measured on both arrays (Zannas et al. 2019; Katrinli
+  et al. 2021).
+- **Data:** beta values of autosomal probes without missing values.
 - **Split:** 98 training, 12 validation and 13 test samples.
 
 ## Performance
@@ -37,3 +36,8 @@ Accuracy is lower for other cohorts, tissues or preprocessing.
 
 Source 472,388 probes, target 844,319, target-specific 404,591. Per-chromosome
 counts are in [coverage.csv](coverage.csv).
+
+## References
+
+- Zannas AS, et al. Epigenetic upregulation of FKBP5 by aging and stress contributes to NF-κB-driven inflammation and cardiovascular risk. Proceedings of the National Academy of Sciences of the United States of America. 2019;116(23):11370–11379.
+- Katrinli S, et al. PTSD is associated with increased DNA methylation across regions of HLA-DPB1 and SPATC1L. Brain, Behavior, and Immunity. 2021;91:429–436.

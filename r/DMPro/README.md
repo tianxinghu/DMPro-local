@@ -12,25 +12,26 @@ install.packages(c("BiocManager", "reticulate", "ggplot2", "knitr", "rmarkdown")
 BiocManager::install(c("basilisk", "SummarizedExperiment", "S4Vectors"))
 ```
 
-shiny and minfi are optional. From the repository root, generate the R package
-with Python and install it:
+shiny and minfi are optional. Then install the R package file `DMPro_0.1.0.tar.gz`
+from the repository's GitHub Releases page:
 
-```sh
-python tools/build_r_package.py --output dist   # add --no-vignettes without Pandoc
-R CMD INSTALL dist/DMPro_0.1.0.tar.gz
+```r
+install.packages("DMPro_0.1.0.tar.gz", repos = NULL, type = "source")
 ```
+
+To build that file from source, run `python tools/build_r_package.py --output dist`
+from the repository root (add `--no-vignettes` without Pandoc).
 
 On first use, DMPro sets up its own Python environment, which needs network access.
 
 ## Quick start
 
-Download the pretrained models into `models/` as described in the
-[main README](../../README.md).
+Load a pretrained model by name; DMPro downloads it on first use.
 
 ```r
 library(DMPro)
 beta <- as.matrix(read.csv("source.csv", row.names = 1, check.names = FALSE))
-model <- load_imputer("models/evo-hm450-epic", device = "cpu")
+model <- load_imputer("evo-hm450-epic", device = "cpu")
 result <- impute_methylation(beta, model, chromosomes = c(21, 22))
 close_imputer(model)
 ```

@@ -15,14 +15,14 @@ This also installs Torch, NumPy and pandas. Optional extras: `plot`, `parquet`, 
 
 ## Quick start
 
-Download the pretrained models into `models/` as described in the main README.
+Load a pretrained model by name; DMPro downloads it on first use.
 
 ```python
 import pandas as pd
 from dmpro import Imputer
 
 beta = pd.read_csv("source.csv", index_col=0)
-model = Imputer.load("models/evo-hm450-epic", device="cpu")
+model = Imputer.from_pretrained("evo-hm450-epic", device="cpu")
 result = model.impute(beta, chromosomes=[21, 22])
 result.to_csv("prediction.csv")
 ```
