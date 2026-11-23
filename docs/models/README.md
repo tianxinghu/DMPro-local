@@ -57,6 +57,3 @@ training, for target-specific probes only.
   the source-array measurement with the target-array measurement of the same
   samples, showing how closely the two arrays agree.
 
-Results come from the research pipeline these models were converted from. On
-chromosomes 21 and 22, the package reproduces its cross-cohort predictions to
-within 0.0005 on the beta-value scale.
