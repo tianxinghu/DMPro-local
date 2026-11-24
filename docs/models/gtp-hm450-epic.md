@@ -3,10 +3,6 @@
 Imputes EPIC probes from HM450 data, chromosomes 1–22. Trained on paired HM450
 and EPIC whole-blood samples from the Grady Trauma Project (GTP).
 
-## Intended use
-
-HM450 whole-blood data. Accuracy is lower for other cohorts or tissues.
-
 ## Training data
 
 - **Cohort:** Grady Trauma Project. EPIC data are in GEO
