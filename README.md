@@ -45,7 +45,7 @@ in the examples below, and DMPro downloads and caches the files it needs.
 ## Impute
 
 `source.csv` contains beta values in [0, 1], with probe IDs in the first column
-and sample names in the header; NA is allowed. Keep labels unique. Supply the
+only and sample names in the header; NA is allowed. Keep labels unique. Supply the
 whole cohort in its original column order. `test_samples.txt` lists desired
 outputs in order; omit `samples` / `--samples` to predict every input sample.
 
