@@ -5,8 +5,7 @@ and EPIC whole-blood samples from the Grady Trauma Project (GTP).
 
 ## Training data
 
-- **Cohort:** Grady Trauma Project. EPIC data are in GEO
-  [GSE132203](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132203); the
+- **Cohort:** Grady Trauma Project. The
   model uses 123 samples measured on both arrays (Zannas et al. 2019; Katrinli
   et al. 2021).
 - **Data:** beta values of autosomal probes without missing values.
