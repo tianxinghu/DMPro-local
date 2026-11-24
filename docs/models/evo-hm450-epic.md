@@ -3,11 +3,6 @@
 Imputes EPIC probes from HM450 data, chromosomes 1–22. Trained on paired HM450
 and EPIC purified primary monocyte samples from the EVO cohort.
 
-## Intended use
-
-HM450 data from purified monocytes.
-Accuracy is lower for other cohorts; see the GTP result under Performance.
-
 ## Training data
 
 - **Cohort:** EVO, 171 samples measured on both arrays (McEwen et al. 2018).
