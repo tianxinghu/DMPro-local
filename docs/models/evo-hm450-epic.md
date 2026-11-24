@@ -6,7 +6,7 @@ and EPIC purified primary monocyte samples from the EVO cohort.
 ## Training data
 
 - **Cohort:** EVO, 171 samples measured on both arrays (McEwen et al. 2018).
-- **Data:** beta values of autosomal probes without missing values.
+- **Data:** beta values of autosomal probes.
 - **Split:** 136 training, 17 validation and 18 test samples.
 
 ## Performance
