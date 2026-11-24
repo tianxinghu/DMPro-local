@@ -8,7 +8,7 @@ and EPIC whole-blood samples from the Grady Trauma Project (GTP).
 - **Cohort:** Grady Trauma Project. The
   model uses 123 samples measured on both arrays (Zannas et al. 2019; Katrinli
   et al. 2021).
-- **Data:** beta values of autosomal probes without missing values.
+- **Data:** beta values of autosomal probes.
 - **Split:** 98 training, 12 validation and 13 test samples.
 
 ## Performance
