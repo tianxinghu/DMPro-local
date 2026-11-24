@@ -8,8 +8,7 @@ and Aging Study (VHAS).
 
 - **Cohort:** VHAS, 44 samples measured on both arrays after excluding four
   technical replicates (Korinek et al. 2019; Zhuang et al. 2025).
-- **Data:** beta values. EPIC v2 probe IDs drop the suffix after the first
-  underscore to match EPIC v1.
+- **Data:** beta values. 
 - **Split:** 35 training, 4 validation and 5 test samples.
 
 ## Performance
