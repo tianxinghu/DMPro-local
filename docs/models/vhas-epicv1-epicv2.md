@@ -4,10 +4,6 @@ Imputes EPIC v2 probes from EPIC v1 data, chromosomes 1–22. Trained on paired
 EPIC v1 and EPIC v2 venous and capillary blood samples from the Vietnam Health
 and Aging Study (VHAS).
 
-## Intended use
-
-EPIC v1 blood data. Accuracy is lower for other cohorts or tissues.
-
 ## Training data
 
 - **Cohort:** VHAS, 44 samples measured on both arrays after excluding four
